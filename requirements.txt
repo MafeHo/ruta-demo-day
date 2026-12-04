@@ -1,0 +1,12 @@
+# Versiones con las que se probó (Python 3.14, Windows 11, CPU)
+torch==2.15.0
+transformers==4.57.6
+huggingface-hub==0.36.2
+sentence-transformers==5.7.0
+langgraph==1.2.25
+langchain-core==1.8.5
+pydantic==2.12.3
+rank-bm25==0.2.2
+gradio==5.50.0
+pandas==2.3.3
+numpy==2.4.2

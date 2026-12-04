@@ -1,0 +1,47 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	recibir(recibir)
+	clasificar(clasificar)
+	respuesta_fija(respuesta_fija)
+	calcular(calcular)
+	preparar_reserva(preparar_reserva)
+	aprobacion(aprobacion)
+	solicitar_reserva(solicitar_reserva)
+	denegado(denegado)
+	recuperar(recuperar)
+	fuera_de_alcance(fuera_de_alcance)
+	verificar(verificar)
+	abstener(abstener)
+	generar(generar)
+	compuerta(compuerta)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> recibir;
+	aprobacion -.-> denegado;
+	aprobacion -.-> solicitar_reserva;
+	clasificar -.-> calcular;
+	clasificar -.-> preparar_reserva;
+	clasificar -.-> recuperar;
+	clasificar -.-> respuesta_fija;
+	generar --> compuerta;
+	preparar_reserva -.-> __end__;
+	preparar_reserva -.-> aprobacion;
+	recibir --> clasificar;
+	recuperar -.-> fuera_de_alcance;
+	recuperar -.-> verificar;
+	verificar -.-> abstener;
+	verificar -.-> generar;
+	abstener --> __end__;
+	calcular --> __end__;
+	compuerta --> __end__;
+	denegado --> __end__;
+	fuera_de_alcance --> __end__;
+	respuesta_fija --> __end__;
+	solicitar_reserva --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
